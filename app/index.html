@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday &amp; Cyber Monday 2026</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Black Friday · 27 Nov 2026 — Cyber Monday · 30 Nov 2026</p>
+  <h1>DealBeacon</h1>
+  <p class="tag">Real Black Friday deals, checked by hand today — with an honest verdict on each one.</p>
+  <p class="stamp">All prices checked 27 Nov 2026, 09:30 UTC · Prices can change — check the store before buying.</p>
+</header>
+<main>
+  <section class="controls" aria-label="Find a deal">
+    <input id="q" type="search" placeholder="Search deals — try “AirPods”…" aria-label="Search deals">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="store" aria-label="Store"><option value="">All stores</option></select>
+    <select id="minoff" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="best">Best deals first</option>
+      <option value="pct">Biggest discount</option>
+      <option value="save">Biggest saving</option>
+      <option value="price">Lowest price</option>
+    </select>
+  </section>
+  <p id="stats" class="stats"></p>
+  <section id="picks" class="picks" aria-label="Top picks"></section>
+  <h2 class="grid-h">All deals <span id="count"></span></h2>
+  <section id="grid" class="grid" aria-label="Deals"></section>
+  <p id="empty" class="empty" hidden>No deals match — try a different search or filter.</p>
+  <section class="method">
+    <h2>How these deals were checked</h2>
+    <p>Each price was read from the named store or a deals source that names the store, on <b>27 Nov 2026, 09:30 UTC</b>. The discount on every card is computed from the two prices shown, so it always adds up.</p>
+    <p><b>★ All-time low</b> — the lowest price ever tracked for that product. <b>✓ Genuine deal</b> — a real discount off a stable usual price. <b>⚠ Check the was-price</b> — the discount is measured off a high list price, so verify the usual price before buying.</p>
+    <p>Deal links open the product at its store. Prices can change or sell out — the check time on each card is when the price was last read.</p>
+  </section>
+</main>
+<footer><p>DealBeacon · Built for Black Friday &amp; Cyber Monday 2026 · Not affiliated with any store.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
