@@ -1,14 +1,14 @@
 // Builds the entry: copies app/ and screenshots/ into the output
 // directory and writes dossier.json with the kit's dossier library.
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
 const root = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) rmSync(join(outDir, entry), { recursive: true, force: true });
 cpSync(join(root, "app"), join(outDir, "app"), { recursive: true });
 cpSync(join(root, "screenshots"), join(outDir, "screenshots"), { recursive: true });
 const dossier = buildDossier(outDir, {
